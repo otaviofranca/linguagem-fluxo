@@ -1,0 +1,5 @@
+~~ NIVEL INTERMEDIARIO (erro SINTATICO): 'quando' sem a guarda '|'
+crie x : inteiro vale 5
+quando x >? 3 faca
+    "maior" => tela
+fim

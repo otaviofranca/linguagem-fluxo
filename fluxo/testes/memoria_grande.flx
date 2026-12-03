@@ -1,0 +1,30 @@
+~~ teste: troca de moldes, vetor local grande, molde grande copiado e recursao profunda
+~~ (antes o clang travava com vetor local grande e a pilha de 1 MB estourava)
+molde Ponto [ x : inteiro, rotulo : texto ]
+crie a, b : Ponto
+1, "A" => a@x, a@rotulo
+2, "B" => b@x, b@rotulo
+a, b => b, a                         ~~ troca de moldes inteiros
+a@rotulo, a@x, " ", b@rotulo, b@x => tela
+
+molde Lote [ dados : real{200000}, nome : texto ]
+crie l1, l2 : Lote
+2.5, "lote 1" => l1@dados{-1}, l1@nome
+l1 => l2                             ~~ copia 1,6 MB de uma vez
+l2@nome, ": ", l2@dados{199999} => tela
+
+tarefa grande<> gera inteiro faca
+    crie v : inteiro{1000000}        ~~ 4 MB na pilha da tarefa
+    7 => v{-1}
+    v{999999} + v{0} => resposta
+fim
+grande<> => tela
+
+tarefa soma<n : inteiro> gera inteiro faca
+    quando
+      | n =? 0 faca
+            0 => resposta
+    fim
+    n + soma<n - 1> => resposta
+fim
+soma<50000> => tela                  ~~ 50 mil chamadas recursivas

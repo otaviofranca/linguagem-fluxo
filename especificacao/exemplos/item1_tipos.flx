@@ -1,0 +1,19 @@
+~~ tipos basicos
+crie idade : inteiro vale 20
+crie altura : real vale 1.75
+crie nome : texto vale "Ana"
+crie ativo : logico vale verdadeiro
+crie x, y, z : inteiro            ~~ varias variaveis (comecam com 0)
+
+~~ tipos derivados: vetor e molde (registro)
+crie notas : real{5} vale {7.5, 8.0, 6.0, 9.5, 10}
+molde Aluno [ nome : texto, nota : real, faltas : inteiro ]
+crie a : Aluno
+crie turma : Aluno{30}            ~~ vetor de moldes
+
+"Bia" => a@nome                   ~~ campo do molde com @
+9.5 => notas{0}                   ~~ elemento do vetor com {indice}
+8.0 => turma{2}@nota              ~~ combinados
+a@nome, " ", notas{0}, " ", turma{2}@nota => tela
+~~ vetor circular: o indice da a volta
+notas{-1}, " ", notas{5}, " ", notas{7} => tela

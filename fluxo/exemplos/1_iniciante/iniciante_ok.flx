@@ -1,0 +1,39 @@
+~~ ============================================================
+~~ NIVEL INICIANTE (acerto): declaracao, operacoes, entrada e
+~~ saida com todos os operadores e tipos basicos e derivados
+~~ ============================================================
+
+~~ ---- tipos basicos ----
+crie produto : texto
+crie quantidade : inteiro
+crie preco : real
+crie promocao : logico vale falso
+
+~~ ---- tipos derivados: vetor e molde ----
+crie precos : real{3} vale {10.5, 20, 7.25}
+molde Item [ nome : texto, qtd : inteiro, valor : real ]
+crie item : Item
+
+~~ ---- entrada ----
+"Produto, quantidade e preco:" => tela
+teclado => produto, quantidade, preco
+produto, quantidade, preco => item@nome, item@qtd, item@valor
+
+~~ ---- operadores aritmeticos ----
+"soma: ", quantidade + 2, "  subtracao: ", quantidade - 2 => tela
+"multiplicacao: ", quantidade * preco, "  divisao: ", quantidade / 4 => tela
+"potencia: ", quantidade ^ 2, "  negativo: ", -preco => tela
+"quociente: ", quociente<quantidade, 4>, "  resto: ", resto<quantidade, 4> => tela
+
+~~ ---- operadores de comparacao (sempre com ?) ----
+"=? ", quantidade =? 10, "  <>? ", quantidade <>? 10, "  <? ", preco <? 5.0 => tela
+"<=? ", preco <=? 5.0, "  >? ", preco >? 5.0, "  >=? ", quantidade >=? 10 => tela
+
+~~ ---- operadores logicos ----
+quantidade >=? 10 /\ preco <? 50.0 => promocao
+"promocao: ", promocao, "  ou falso: ", promocao \/ falso, "  nega: ", nega promocao => tela
+
+~~ ---- saida com tipos derivados ----
+"item: ", item@nome, " x", item@qtd, " = ", item@qtd * item@valor => tela
+"precos: ", precos{0}, " ", precos{1}, " ", precos{2}, "  ultimo: ", precos{-1} => tela
+"0.1 + 0.2 =? 0.3 -> ", 0.1 + 0.2 =? 0.3 => tela

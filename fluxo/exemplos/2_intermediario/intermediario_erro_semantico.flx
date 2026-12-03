@@ -1,0 +1,22 @@
+~~ NIVEL INTERMEDIARIO (erro SEMANTICO): regras de atribuicao e controle
+crie x : inteiro vale 5
+crie a, b, c : inteiro
+quando
+  | x faca                      ~~ condicao nao e logico
+        "x" => tela
+  | outro faca
+        "outro" => tela
+  | x >? 1 faca                 ~~ '| outro' deve ser a ultima guarda
+        "maior" => tela
+fim
+ciclo 1 rumo 10 => i faca
+    i * 2 => i                  ~~ contador do ciclo e somente leitura
+fim
+1, 2 => a, b, c                 ~~ 2 valores nao combinam com 3 destinos
+rompe                           ~~ 'rompe' fora de ciclo
+ciclo 2.5 vezes faca            ~~ quantidade de vezes deve ser inteiro
+    "oi" => tela
+fim
+ciclo x => elem faca            ~~ x nao e vetor
+    elem => tela
+fim

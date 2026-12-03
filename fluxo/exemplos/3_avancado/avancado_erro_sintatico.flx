@@ -1,0 +1,4 @@
+~~ NIVEL AVANCADO (erro SINTATICO): parametros com ( ) em vez de < >
+tarefa soma(a : inteiro, b : inteiro) gera inteiro faca
+    a + b => resposta
+fim

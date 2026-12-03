@@ -1,0 +1,28 @@
+~~ teste: ciclos com zero voltas, salto calculado, rompe aninhado e encerra
+ciclo 0 vezes faca
+    "nao" => tela
+fim
+ciclo 5 rumo 1 => i faca
+    "nao" => tela
+fim
+crie p : inteiro vale -2
+ciclo 6 rumo 0 salto p => i faca
+    i => tela
+fim
+ciclo 1 rumo 3 => i faca
+    ciclo 1 rumo 3 => j faca
+        quando
+          | j =? 2 faca
+                rompe
+        fim
+        i, ",", j => tela
+    fim
+fim
+ciclo 1 rumo 5 => i faca
+    quando
+      | i =? 2 faca
+            encerra
+    fim
+    "i = ", i => tela
+fim
+"nunca" => tela

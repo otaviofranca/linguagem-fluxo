@@ -1,0 +1,83 @@
+~~ ============================================================
+~~ NIVEL AVANCADO (acerto): tarefas com tipos basicos e
+~~ derivados, escopo local e global, constantes e recursao
+~~ ============================================================
+fixo DESCONTO : real vale 0.1           ~~ constante global (visivel em toda tarefa)
+fixo MINIMO : inteiro vale 3
+crie operacoes : inteiro vale 0         ~~ variavel global (tarefa precisa de 'usa')
+crie total : real vale 0                ~~ variavel global
+
+molde Produto [ nome : texto, qtd : inteiro, preco : real ]
+
+~~ tipo basico -> tipo basico
+tarefa com_desconto<valor : real> gera real faca
+    valor - valor * DESCONTO => resposta
+fim
+
+~~ recursao
+tarefa fatorial<n : inteiro> gera inteiro faca
+    quando
+      | n <=? 1 faca
+            1 => resposta
+    fim
+    n * fatorial<n - 1> => resposta
+fim
+
+~~ molde por referencia + variavel global declarada com 'usa'
+tarefa repor<p : Produto, quantidade : inteiro> usa operacoes faca
+    p@qtd + quantidade => p@qtd
+    operacoes + 1 => operacoes
+fim
+
+~~ vetor de moldes de qualquer tamanho; o 'total' local esconde o global
+tarefa valor_estoque<lista : Produto{}> gera real faca
+    crie total : real vale 0
+    ciclo lista => p faca
+        total + p@qtd * p@preco => total
+    fim
+    total => resposta
+fim
+
+~~ molde -> texto
+tarefa situacao<p : Produto> gera texto faca
+    crie msg : texto
+    quando
+      | p@qtd =? 0 faca
+            p@nome, ": esgotado" => msg
+      | p@qtd <? MINIMO faca
+            p@nome, ": estoque baixo (", p@qtd, ")" => msg
+      | outro faca
+            p@nome, ": ok (", p@qtd, ")" => msg
+    fim
+    msg => resposta
+fim
+
+~~ procedimento que altera duas globais
+tarefa registra<valor : real> usa total, operacoes faca
+    total + valor => total
+    operacoes + 1 => operacoes
+fim
+
+~~ ---------------- programa principal ----------------
+crie estoque : Produto{3}
+"Caneta", 10, 2.5 => estoque{0}@nome, estoque{0}@qtd, estoque{0}@preco
+"Caderno", 2, 15.0 => estoque{1}@nome, estoque{1}@qtd, estoque{1}@preco
+"Borracha", 0, 1.75 => estoque{2}@nome, estoque{2}@qtd, estoque{2}@preco
+
+ciclo estoque => p faca
+    situacao<p> => tela
+fim
+
+crie reposicao : inteiro
+"Quantas borrachas repor?" => tela
+teclado => reposicao
+repor<estoque{2}, reposicao>
+situacao<estoque{2}> => tela
+
+crie valor : real
+estoque => valor_estoque => valor
+"Valor do estoque: ", valor => tela
+valor => com_desconto => registra       ~~ estagios: registra<com_desconto<valor>>
+"Total registrado: ", total, " | operacoes: ", operacoes => tela
+"5! = ", fatorial<5> => tela
+6 => fatorial => tela

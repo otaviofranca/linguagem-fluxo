@@ -1,0 +1,26 @@
+~~ NIVEL AVANCADO (erro SEMANTICO): tarefas, parametros e escopo
+crie contador : inteiro vale 0
+molde Ponto [ x : real, y : real ]
+
+tarefa incrementa<> faca
+    contador + 1 => contador        ~~ global usada sem 'usa contador'
+fim
+tarefa dobro<n : inteiro> gera inteiro faca
+    n * 2.5 => resposta             ~~ gera inteiro mas a resposta e real
+fim
+tarefa media<v : real{}> gera real faca
+    crie s : real
+    ciclo v => x faca
+        s + x => s
+    fim
+fim                                 ~~ nenhum valor flui para 'resposta'
+tarefa mostra<p : Ponto> faca
+    p@x, p@z => tela                ~~ campo 'z' nao existe
+    1 => resposta                   ~~ tarefa sem 'gera' nao tem resposta
+fim
+crie pts : inteiro{3}
+dobro<1, 2> => tela                 ~~ quantidade de argumentos
+media<pts> => tela                  ~~ inteiro{3} no lugar de real{}
+mostra<5>                           ~~ inteiro no lugar de molde
+incrementa<> => tela                ~~ tarefa sem valor usada em expressao
+fatorial<3> => tela                 ~~ tarefa nao declarada

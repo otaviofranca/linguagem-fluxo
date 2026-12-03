@@ -1,0 +1,6 @@
+[linha 5] Erro semantico: tipo incompativel: valor 'texto' nao pode fluir para 'idade' do tipo 'inteiro'
+[linha 6] Erro semantico: tipo incompativel: valor 'real' nao pode fluir para 'idade' do tipo 'inteiro' (use trunca<...>, arredonda<...> ou quociente<a, b>)
+[linha 7] Erro semantico: 'total' nao foi declarado
+[linha 8] Erro semantico: operador '*' exige numeros, recebeu 'texto' e 'inteiro'
+[linha 9] Erro semantico: nao e possivel comparar 'inteiro' =? 'texto'
+Compilacao falhou: 5 erro(s).

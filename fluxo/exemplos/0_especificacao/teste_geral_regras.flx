@@ -1,0 +1,109 @@
+~~ Teste geral da Fluxo v2
+molde Aluno [ nome : texto, nota : real ]
+
+fixo LIMITE : inteiro vale 3
+crie total : inteiro vale 0
+
+tarefa dobro<n : inteiro> gera inteiro faca
+    n * 2 => resposta
+fim
+
+tarefa media<v : real{}> usa total gera real faca
+    crie soma : real vale 0
+    ciclo v => x faca
+        soma + x => soma
+    fim
+    total + 1 => total
+    soma / tamanho<v> => resposta
+fim
+
+tarefa avalia<a : Aluno> faca
+    quando
+      | a@nota >=? 7 faca
+            a@nome, " aprovado(a)" => tela
+      | a@nota >=? 4 faca
+            a@nome, " em recuperacao" => tela
+      | outro faca
+            a@nome, " reprovado(a)" => tela
+    fim
+fim
+
+tarefa fatorial<n : inteiro> gera inteiro faca
+    quando
+      | n <=? 1 faca
+            1 => resposta
+    fim
+    n * fatorial<n - 1> => resposta
+fim
+
+~~ regra 1/2: fluxo com varios destinos, leitura em sequencia
+crie a, b, c : inteiro
+7 => a, b, c
+a, b, c => tela
+~~ troca em pares
+crie x : inteiro vale 1
+crie y : inteiro vale 2
+x, y => y, x
+"troca: x=", x, " y=", y => tela
+
+~~ regra 3: concatenacao em texto
+crie msg : texto
+"Total de ", a + b + c, " pontos, media ", 3.5, " ok=", verdadeiro => msg
+msg => tela
+42 => msg
+msg => tela
+
+~~ regra 4: estagios
+16 => raiz => tela
+3 => dobro => dobro => tela
+5, 9 => maximo => dobro => tela
+crie r : real
+crie notas : real{4} vale {7.5, 8.0, 6.5, 10}
+notas => media => r
+"media = ", r, " total = ", total => tela
+
+~~ regra 5: guardas
+crie al : Aluno
+"Ana", 8.5 => al@nome, al@nota
+avalia<al>
+"Bia", 5.0 => al@nome, al@nota
+al => avalia
+"5! = ", fatorial<5> => tela
+
+~~ regra 6: ciclos
+ciclo 1 rumo 5 => i faca
+    i, " x 2 = ", dobro<i> => tela
+fim
+ciclo 10 rumo 0 salto -5 => j faca
+    "j=", j => tela
+fim
+ciclo 3 vezes faca
+    "eco" => tela
+fim
+crie k : inteiro vale 0
+ciclo durante verdadeiro faca
+    k + 1 => k
+    quando
+      | k =? LIMITE faca
+            rompe
+    fim
+fim
+"k = ", k => tela
+
+~~ regra 7: vetor circular
+crie v : inteiro{4} vale {10, 20, 30, 40}
+v{0}, " ", v{-1}, " ", v{4}, " ", v{5}, " ", v{-5} => tela
+
+~~ regra 8: divisao
+17 / 5, " ", quociente<17, 5>, " ", resto<17, 5>, " ", 2 ^ 10, " ", -2 ^ 2 => tela
+
+~~ regra 9: tolerancia
+0.1 + 0.2 =? 0.3, " ", 0.1 + 0.2 >? 0.3, " ", 1.0 / 3 * 3 =? 1, " ", 2.0 <? 3 => tela
+"abc" =? "abc", " ", "abc" <? "abd", " ", nega (1 >? 2) /\ verdadeiro \/ falso => tela
+
+~~ entrada
+crie nome : texto
+crie idade : inteiro
+crie altura : real
+teclado => nome, idade, altura
+nome, " tem ", idade, " anos e ", altura, " m" => tela

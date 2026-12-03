@@ -1,0 +1,9 @@
+~~ NIVEL INICIANTE (erro SEMANTICO): tipos e nomes incorretos
+crie idade : inteiro
+crie media : real
+crie nome : texto
+"Ana" => idade                  ~~ texto nao flui para inteiro
+7 / 2 => idade                  ~~ '/' sempre gera real (regra R8)
+media + 1 => total              ~~ 'total' nao foi declarado
+nome * 2 => tela                ~~ texto em operacao aritmetica
+idade =? "dez" => tela          ~~ compara inteiro com texto

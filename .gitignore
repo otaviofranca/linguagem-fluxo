@@ -1,0 +1,16 @@
+# material de terceiros e dados pessoais (nao vao para o repositorio publico)
+material da disciplina/
+trabalho_final_*.pdf
+Captura de tela*.png
+ferramentas/
+
+# arquivos gerados
+entrega/
+build/
+__pycache__/
+*.pyc
+*.exe
+*.ll
+*.o
+*.html
+.claude/

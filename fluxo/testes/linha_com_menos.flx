@@ -1,0 +1,10 @@
+~~ teste: '-' no inicio da linha comeca um novo comando
+~~ (antes, "dobro<3>" + "-5 => y" virava "dobro<3> - 5 => y")
+tarefa dobro<n : inteiro> gera inteiro faca
+    n * 2 => resposta
+fim
+crie y : inteiro
+dobro<3>
+-5 => y
+y => tela
+-2 ^ 2, " ", 10 - 3 => tela

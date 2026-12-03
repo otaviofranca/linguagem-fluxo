@@ -1,0 +1,21 @@
+~~ teste: texto em vetor e em molde comeca como "" (antes era nulo e travava)
+crie nomes : texto{3}
+"[", nomes{0}, "]" => tela
+quando
+  | nomes{1} =? "" faca
+        "vetor: vazio" => tela
+fim
+molde P [ nome : texto, idade : inteiro ]
+crie p : P
+"[", p@nome, "]" => tela
+tarefa f<> faca
+    crie q : P
+    quando
+      | q@nome =? "" faca
+            "molde local: vazio" => tela
+    fim
+fim
+f<>
+ciclo nomes => n faca
+    "<", n, ">" => tela
+fim

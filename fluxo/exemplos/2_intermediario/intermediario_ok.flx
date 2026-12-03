@@ -1,0 +1,64 @@
+~~ ============================================================
+~~ NIVEL INTERMEDIARIO (acerto): atribuicao (fluxo) e controle
+~~ de fluxo com selecao e todas as formas de repeticao
+~~ ============================================================
+crie notas : real{5}
+crie aprovados, reprovados : inteiro
+crie soma : real
+crie resumo : texto
+
+"Digite 5 notas:" => tela
+ciclo 0 rumo 4 => i faca                ~~ o intervalo flui para o contador
+    teclado => notas{i}
+fim
+
+0 => aprovados, reprovados              ~~ um valor, varios destinos
+ciclo notas => nota faca                ~~ cada elemento flui para nota
+    soma + nota => soma
+    quando
+      | nota >=? 7 faca
+            aprovados + 1 => aprovados
+            nota, " -> aprovado" => tela
+      | nota >=? 4 faca
+            nota, " -> recuperacao" => tela
+      | outro faca
+            reprovados + 1 => reprovados
+            nota, " -> reprovado" => tela
+    fim
+fim
+~~ varias fontes viram um texto
+"Media: ", soma / 5, " | aprovados: ", aprovados, " | reprovados: ", reprovados => resumo
+resumo => tela
+
+~~ ordenacao (bolha) usando a troca em pares
+ciclo 0 rumo 3 => i faca
+    ciclo 0 rumo 3 - i => j faca
+        quando
+          | notas{j} >? notas{j + 1} faca
+                notas{j}, notas{j + 1} => notas{j + 1}, notas{j}
+        fim
+    fim
+fim
+"Ordenadas: ", notas{0}, " ", notas{1}, " ", notas{2}, " ", notas{3}, " ", notas{4} => tela
+
+~~ busca com 'ciclo durante' e 'rompe'
+crie k : inteiro vale 0
+ciclo durante k <? 5 faca
+    quando
+      | notas{k} =? 10 faca
+            "Primeira nota 10 na posicao ", k => tela
+            rompe
+    fim
+    k + 1 => k
+fim
+quando
+  | k =? 5 faca
+        "Ninguem tirou 10" => tela
+fim
+
+ciclo 3 vezes faca                      ~~ repeticao por quantidade
+    "*" => tela
+fim
+ciclo 10 rumo 0 salto -5 => c faca      ~~ contagem regressiva
+    "contagem: ", c => tela
+fim

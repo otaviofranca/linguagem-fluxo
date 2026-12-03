@@ -1,0 +1,10 @@
+~~ teste: ler alem do fim da entrada vira erro de execucao
+~~ (antes, um ciclo com sentinela sem o 0 final ficava preso para sempre)
+crie x, soma : inteiro
+teclado => x
+ciclo durante x <>? 0 faca
+    soma + x => soma
+    "soma parcial: ", soma => tela
+    teclado => x
+fim
+soma => tela

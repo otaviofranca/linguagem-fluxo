@@ -1,0 +1,11 @@
+Produto, quantidade e preco:
+soma: 12  subtracao: 8
+multiplicacao: 25  divisao: 2.5
+potencia: 100  negativo: -2.5
+quociente: 2  resto: 2
+=? verdadeiro  <>? falso  <? verdadeiro
+<=? verdadeiro  >? falso  >=? verdadeiro
+promocao: verdadeiro  ou falso: verdadeiro  nega: falso
+item: Caneta azul x10 = 25
+precos: 10.5 20 7.25  ultimo: 7.25
+0.1 + 0.2 =? 0.3 -> verdadeiro

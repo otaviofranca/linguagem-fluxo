@@ -1,0 +1,12 @@
+~~ programa curto para mostrar as tres analises do compilador:
+~~   python fluxo.py --fases < demo\fases.flx
+tarefa dobro<n : inteiro> gera inteiro faca
+    n * 2 => resposta
+fim
+crie x : inteiro vale 5
+quando
+  | dobro<x> >? 8 faca
+        "grande" => tela
+  | outro faca
+        "pequeno" => tela
+fim

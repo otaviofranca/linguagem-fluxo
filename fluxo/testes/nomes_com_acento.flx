@@ -1,0 +1,13 @@
+~~ teste: nomes que so diferem no acento viram nomes LLVM diferentes
+crie ação : inteiro vale 1
+crie acao : inteiro vale 2
+crie π : real vale 3.14159
+crie x : inteiro vale 7
+tarefa média<a : real, b : real> gera real faca
+    (a + b) / 2 => resposta
+fim
+tarefa media<a : inteiro> gera inteiro faca
+    a => resposta
+fim
+"Ação: ", ação, " acao: ", acao, " π: ", π, " x: ", x => tela
+média<1, 2>, " ", media<5> => tela

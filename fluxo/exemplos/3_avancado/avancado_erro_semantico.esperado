@@ -1,0 +1,11 @@
+[linha 6] Erro semantico: a tarefa 'incrementa' so pode usar a variavel global 'contador' se declarar 'usa contador'
+[linha 9] Erro semantico: tarefa 'dobro' gera 'inteiro' mas recebe 'real' em resposta
+[linha 16] Erro semantico: tarefa 'media' gera 'real' mas nenhum valor flui para 'resposta'
+[linha 18] Erro semantico: molde 'Ponto' nao possui campo 'z'
+[linha 19] Erro semantico: tarefa 'mostra' nao gera valor; use 'encerra'
+[linha 22] Erro semantico: tarefa 'dobro' espera 1 valor(es), recebeu 2
+[linha 23] Erro semantico: parametro 'v' da tarefa 'media' espera 'real{}', recebeu 'inteiro{3}'
+[linha 24] Erro semantico: parametro 'p' da tarefa 'mostra' espera 'Ponto', recebeu 'inteiro'
+[linha 25] Erro semantico: tarefa 'incrementa' nao gera valor e nao pode ser usada em expressao
+[linha 26] Erro semantico: tarefa 'fatorial' nao foi declarada
+Compilacao falhou: 10 erro(s).

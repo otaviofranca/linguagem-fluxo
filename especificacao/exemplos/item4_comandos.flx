@@ -1,0 +1,47 @@
+tarefa dobro<n : inteiro> gera inteiro faca
+    n * 2 => resposta
+fim
+tarefa linha<> faca
+    "----------" => tela
+fim
+
+crie nota : real
+crie a, b : inteiro
+7.5 => nota                    ~~ atribuicao: o valor flui para a variavel
+0 => a, b                      ~~ um valor, varios destinos
+3, 4 => a, b                   ~~ valores em pares
+a, b => b, a                   ~~ troca
+"a=", a, " b=", b => tela
+
+quando
+  | nota >=? 7 faca
+        "aprovado" => tela
+  | nota >=? 4 faca
+        "recuperacao" => tela
+  | outro faca
+        "reprovado" => tela
+fim
+
+ciclo 1 rumo 3 => i faca             ~~ o intervalo flui para o contador
+    i, " x 2 = ", dobro<i> => tela    ~~ chamada dentro de expressao
+fim
+ciclo 10 rumo 0 salto -5 => i faca
+    i => tela
+fim
+crie notas : real{3} vale {5.5, 9.0, 7.0}
+ciclo notas => n faca                ~~ cada elemento flui para n
+    n => tela
+fim
+ciclo 2 vezes faca
+    linha<>                          ~~ chamada como comando
+fim
+crie k : inteiro vale 0
+ciclo durante verdadeiro faca
+    k + 1 => k
+    quando
+      | k =? 3 faca
+            rompe
+    fim
+fim
+"k = ", k => tela
+4 => dobro => dobro => tela          ~~ estagios: dobro<dobro<4>>

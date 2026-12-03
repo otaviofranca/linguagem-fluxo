@@ -1,0 +1,3 @@
+[linha 4] Erro lexico: simbolo invalido '%'; dica: nao ha operador de resto, use 'resto<a, b>' (regra R8)
+[linha 7] Erro lexico: simbolo invalido '!'; dica: a negacao e 'nega' e o diferente e '<>?'
+Compilacao falhou: 2 erro(s).

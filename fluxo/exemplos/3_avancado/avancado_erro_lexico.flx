@@ -1,0 +1,9 @@
+~~ NIVEL AVANCADO (erro LEXICO): simbolos de outras linguagens dentro de tarefas
+tarefa saudacao<nome : texto> gera texto faca
+    'Ola, ', nome => resposta              ~~ texto usa aspas duplas
+fim
+tarefa entre<x : inteiro, a : inteiro, b : inteiro> gera logico faca
+    x >=? a && x <=? b => resposta         ~~ o 'e' logico e /\
+fim
+# comentario no estilo Python
+saudacao<"Ana"> => tela

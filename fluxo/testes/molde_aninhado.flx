@@ -1,0 +1,26 @@
+~~ teste: molde dentro de molde, campo vetor, copia de molde e passagem por referencia
+molde Data [ dia : inteiro, mes : inteiro ]
+molde Pessoa [ nome : texto, nasc : Data, notas : real{3} ]
+crie p : Pessoa
+"Ana" => p@nome
+15, 3 => p@nasc@dia, p@nasc@mes
+7.5, 8 => p@notas{0}, p@notas{-1}
+p@nome, " ", p@nasc@dia, "/", p@nasc@mes, " ", tamanho<p@notas> => tela
+crie q : Pessoa
+p => q                                   ~~ copia todos os campos
+20 => p@nasc@dia
+q@nasc@dia, " ", p@nasc@dia => tela
+
+tarefa soma<v : real{}> gera real faca
+    crie s : real
+    ciclo v => e faca
+        s + e => s
+    fim
+    s => resposta
+fim
+tarefa aniversario<x : Pessoa> faca      ~~ molde por referencia
+    x@nasc@dia + 1 => x@nasc@dia
+fim
+soma<p@notas> => tela
+aniversario<q>
+q@nasc@dia => tela

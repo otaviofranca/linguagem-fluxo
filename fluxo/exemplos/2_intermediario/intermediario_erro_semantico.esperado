@@ -1,0 +1,8 @@
+[linha 5] Erro semantico: condicao do 'quando' deve ser logico, mas e 'inteiro'
+[linha 7] Erro semantico: '| outro' deve ser a ultima guarda do 'quando'
+[linha 13] Erro semantico: 'i' e o contador do ciclo e so pode ser lido
+[linha 15] Erro semantico: 2 valores nao combinam com 3 destino(s); use 1 valor ou 3 valores
+[linha 16] Erro semantico: 'rompe' so pode ser usado dentro de ciclo
+[linha 17] Erro semantico: a quantidade de vezes deve ser inteiro, mas e 'real'
+[linha 20] Erro semantico: so vetores fluem elemento a elemento; 'x' e 'inteiro'
+Compilacao falhou: 7 erro(s).

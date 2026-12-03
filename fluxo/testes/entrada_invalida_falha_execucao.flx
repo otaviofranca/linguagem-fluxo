@@ -1,0 +1,7 @@
+~~ teste: valor digitado que nao combina com o tipo vira erro de execucao
+~~ (antes, "dez" num inteiro virava 0 em silencio)
+crie nome : texto
+crie idade : inteiro
+teclado => nome
+teclado => idade
+nome, " tem ", idade, " anos" => tela

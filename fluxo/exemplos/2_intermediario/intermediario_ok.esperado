@@ -1,0 +1,15 @@
+Digite 5 notas:
+8 -> aprovado
+5.5 -> recuperacao
+10 -> aprovado
+3 -> reprovado
+7 -> aprovado
+Media: 6.7 | aprovados: 3 | reprovados: 1
+Ordenadas: 3 5.5 7 8 10
+Primeira nota 10 na posicao 4
+*
+*
+*
+contagem: 10
+contagem: 5
+contagem: 0

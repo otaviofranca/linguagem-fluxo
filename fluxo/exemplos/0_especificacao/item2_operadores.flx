@@ -1,0 +1,10 @@
+crie a : inteiro vale 17
+crie b : inteiro vale 5
+crie r : real vale 2.5
+a + b, " ", a - b, " ", a * b, " ", a / b, " ", a ^ 2 => tela
+quociente<a, b>, " ", resto<a, b>, " ", -a, " ", a / r => tela
+a >? b, " ", a <=? b, " ", a =? 17, " ", a <>? b => tela
+(a >? b) /\ (r <? 3.0), " ", nega (a =? b) \/ falso => tela
+0.1 + 0.2 =? 0.3, " ", 1.0 / 3 * 3 =? 1 => tela
+1 + 2 * 3 ^ 2, " ", -2 ^ 2, " ", (1 + 2) * 3 => tela
+nega a >? b /\ b >? 0 \/ a =? 0 => tela

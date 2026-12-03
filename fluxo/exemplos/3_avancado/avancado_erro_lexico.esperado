@@ -1,0 +1,4 @@
+[linha 3] Erro lexico: simbolo invalido "'"; dica: texto usa aspas duplas: "..."
+[linha 6] Erro lexico: simbolo invalido '&'; dica: o 'e' logico e '/\'
+[linha 8] Erro lexico: simbolo invalido '#'; dica: comentarios usam '~~'
+Compilacao falhou: 3 erro(s).

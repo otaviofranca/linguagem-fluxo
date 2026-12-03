@@ -1,0 +1,4 @@
+~~ NIVEL INICIANTE (erro LEXICO): simbolos que nao existem na Fluxo
+crie preco : real
+2.5 => preco;                 ~~ ';' nao existe na linguagem
+preco $ 2 => tela             ~~ '$' nao existe na linguagem

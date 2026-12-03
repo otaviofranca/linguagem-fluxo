@@ -1,0 +1,4 @@
+~~ NIVEL INICIANTE (erro SINTATICO): declaracao sem ':' entre nome e tipo
+crie idade : inteiro
+crie nome texto
+20 => idade

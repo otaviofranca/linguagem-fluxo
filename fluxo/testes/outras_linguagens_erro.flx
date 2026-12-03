@@ -1,0 +1,5 @@
+~~ teste: construcao de outra linguagem gera erro com dica
+crie x : inteiro vale 5
+se x >? 3 entao
+    x => tela
+fim

@@ -1,0 +1,13 @@
+crie nome : texto
+crie idade : inteiro
+crie peso : real
+"Digite nome, idade e peso:" => tela
+teclado => nome, idade, peso
+"Ola, ", nome, "! Ano que vem tera ", idade + 1, " anos." => tela
+crie v : inteiro{4} vale {3, -8, 5, 1}
+raiz<peso>, " ", abs<v{1}>, " ", trunca<peso>, " ", arredonda<peso> => tela
+maximo<v{0}, v{2}>, " ", minimo<2.5, 1>, " ", tamanho<v> => tela
+quociente<17, 5>, " ", resto<17, 5> => tela
+crie ficha : texto
+nome, " (", idade, " anos)" => ficha    ~~ varias fontes viram um texto
+ficha => tela

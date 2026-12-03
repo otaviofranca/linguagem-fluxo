@@ -1,0 +1,26 @@
+fixo TAXA : real vale 0.1          ~~ constante global (visivel em toda tarefa)
+crie chamadas : inteiro vale 0     ~~ variavel global
+
+molde Conta [ titular : texto, saldo : real ]
+
+tarefa rende<c : Conta, meses : inteiro> usa chamadas faca
+    ciclo meses vezes faca
+        c@saldo + c@saldo * TAXA => c@saldo
+    fim
+    chamadas + 1 => chamadas        ~~ permitido por causa do 'usa'
+fim
+
+tarefa soma<v : real{}> gera real faca
+    crie total : real vale 0        ~~ variavel local
+    ciclo v => x faca
+        total + x => total
+    fim
+    total => resposta
+fim
+
+crie c : Conta
+"Ana", 100 => c@titular, c@saldo
+rende<c, 2>
+c@titular, ": ", c@saldo => tela
+crie valores : real{3} vale {1.5, 2.5, 3}
+"soma = ", soma<valores>, "  chamadas = ", chamadas => tela

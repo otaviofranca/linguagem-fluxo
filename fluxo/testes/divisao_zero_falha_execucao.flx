@@ -1,0 +1,7 @@
+~~ teste: divisao inteira por zero vira erro de execucao com a linha
+~~ (o programa termina com codigo 1, sem travar)
+crie a, b : inteiro
+teclado => a, b
+"resto: ", resto<a, 3> => tela
+"quociente: ", quociente<a, b> => tela
+"nao chega aqui" => tela

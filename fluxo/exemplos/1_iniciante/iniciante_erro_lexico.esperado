@@ -1,0 +1,3 @@
+[linha 3] Erro lexico: simbolo invalido ';'; dica: a Fluxo nao usa ';', cada comando fica em sua linha
+[linha 4] Erro lexico: simbolo invalido '$'
+Compilacao falhou: 2 erro(s).

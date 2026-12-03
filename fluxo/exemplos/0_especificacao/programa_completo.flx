@@ -1,0 +1,32 @@
+~~ Le N notas, calcula a media e a maior nota
+fixo MAX : inteiro vale 100
+molde Estatistica [ media : real, maior : real ]
+
+tarefa calcula<v : real{}, n : inteiro, r : Estatistica> faca
+    crie soma : real vale 0
+    v{0} => r@maior
+    ciclo 0 rumo n - 1 => i faca
+        soma + v{i} => soma
+        quando
+          | v{i} >? r@maior faca
+                v{i} => r@maior
+        fim
+    fim
+    soma / n => r@media
+fim
+
+crie n : inteiro
+crie notas : real{100}
+crie est : Estatistica
+"Quantas notas?" => tela
+teclado => n
+quando
+  | n <? 1 \/ n >? MAX faca
+        "Quantidade invalida" => tela
+        encerra
+fim
+ciclo 0 rumo n - 1 => i faca
+    teclado => notas{i}
+fim
+calcula<notas, n, est>
+"Media: ", est@media, "  Maior: ", est@maior => tela

@@ -1,0 +1,9 @@
+~~ NIVEL INTERMEDIARIO (erro LEXICO): operadores de outras linguagens
+crie n : inteiro vale 7
+quando
+  | n % 2 =? 0 faca                 ~~ '%' nao existe: o resto e resto<n, 2> (regra R8)
+        "par" => tela
+fim
+ciclo durante n != 0 faca           ~~ '!=' nao existe: o diferente e <>?
+    n - 1 => n
+fim
