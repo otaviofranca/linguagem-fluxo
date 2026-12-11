@@ -74,11 +74,14 @@ set FLUXO_CLANG=C:\caminho\para\clang.exe
 
 ### 1.2 Linux (Ubuntu/Debian)
 
-O `clang` incluído no ZIP é só para Windows. No Linux, instale-o pelo sistema:
+O `clang` incluído no ZIP é só para Windows. No Linux, instale-o pelo sistema, na **versão 15 ou superior** (o LLVM IR gerado usa ponteiros `ptr`, padrão a partir do LLVM 15):
 
 ```
 sudo apt install python3 clang
+clang --version
 ```
+
+Se a versão for menor que 15 (o Ubuntu 22.04 instala o 14), use `sudo apt install clang-15` e indique-o com `export FLUXO_CLANG=clang-15`.
 
 A biblioteca do ANTLR já vem em `fluxo/antlr4/`. No Linux, o IR é gerado sem as chamadas específicas do Windows e o executável sai sem a extensão `.exe`. Nos comandos deste README, use `python3` no lugar de `python`, `/` no lugar de `\` e `./programa` no lugar de `.\programa.exe`.
 
