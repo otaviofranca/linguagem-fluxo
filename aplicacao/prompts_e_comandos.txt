@@ -1,0 +1,56 @@
+ETAPA 3 - APLICACAO DA LINGUAGEM FLUXO COM UMA LLM
+Prompts para a LLM e comandos para compilar e executar os tres programas
+
+LLM usada no trabalho: Claude Opus 5.5 (claude.ai), esforco de raciocinio medio.
+
+
+============================================================
+1. NA LLM
+============================================================
+
+Abra uma conversa nova, anexe o arquivo "Modelfile" (esta pasta) e envie
+cada prompt abaixo, um de cada vez. Copie e cole o texto exatamente como esta.
+
+--- Prompt 1 (media) ---
+Usando a linguagem Fluxo descrita no arquivo anexado, faça um programa que leia 10 números e mostre a média deles.
+
+--- Prompt 2 (maior) ---
+Usando a linguagem Fluxo descrita no arquivo anexado, faça um programa que leia 20 números e mostre o maior deles.
+
+--- Prompt 3 (fibonacci) ---
+Usando a linguagem Fluxo descrita no arquivo anexado, faça um programa que mostre os 15 primeiros termos da série de Fibonacci.
+
+Os codigos que a LLM gerou no trabalho ja estao nesta pasta:
+media.flx, maior.flx e fibonacci.flx.
+A LLM pode responder com um codigo um pouco diferente a cada vez. Para testar
+um codigo novo sem apagar os originais, salve-o com outro nome
+(exemplo: media2.flx) e troque o nome nos comandos abaixo.
+
+
+============================================================
+2. NO TERMINAL: COMPILAR E EXECUTAR
+============================================================
+
+Use o Prompt de Comando (cmd), dentro desta pasta (aplicacao).
+
+--- Media de 10 numeros ---
+python ..\fluxo\fluxo.py -o media < media.flx
+.\media.exe
+
+--- Maior dentre 20 numeros ---
+python ..\fluxo\fluxo.py -o maior < maior.flx
+.\maior.exe
+
+--- 15 termos de Fibonacci ---
+python ..\fluxo\fluxo.py -o fibonacci < fibonacci.flx
+.\fibonacci.exe
+
+Ao compilar, o compilador mostra o codigo intermediario LLVM IR na tela
+e termina com a linha "Executavel gerado: media.exe". Isso indica sucesso.
+
+O media.exe espera 10 numeros e o maior.exe espera 20, digitados um por linha.
+Numeros reais usam ponto: 7.5
+
+No PowerShell o simbolo "<" nao funciona. Nele, compile assim:
+cmd /c "python ..\fluxo\fluxo.py -o media < media.flx"
+(os comandos .\media.exe, .\maior.exe e .\fibonacci.exe funcionam normalmente)
