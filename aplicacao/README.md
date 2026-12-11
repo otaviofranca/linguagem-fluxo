@@ -17,22 +17,26 @@ LLM utilizada: Claude Opus 5.5 (Anthropic), no claude.ai, com esforço de racioc
 
 ## Como compilar e executar
 
-No Windows, basta ter o Python instalado: o ZIP já traz o `clang` e a biblioteca do ANTLR (veja a seção 1 do [README principal](../README.md)). Abra o Prompt de Comando dentro desta pasta (no Explorer, clique na barra de endereço, digite `cmd` e tecle Enter) e rode:
+No Windows, basta ter o Python instalado: o ZIP já traz o `clang` e a biblioteca do ANTLR (veja a seção 1 do [README principal](../README.md)).
+
+Abra um terminal dentro desta pasta: no Explorer, clique com o botão direito num espaço vazio da pasta `aplicacao` e escolha **Abrir no Terminal**. Os comandos abaixo funcionam no PowerShell e no Prompt de Comando; copie e cole um de cada vez:
 
 ```
-python ..\fluxo\fluxo.py -o media < media.flx
+cmd /c "python ..\fluxo\fluxo.py -o media < media.flx"
 .\media.exe
 
-python ..\fluxo\fluxo.py -o maior < maior.flx
+cmd /c "python ..\fluxo\fluxo.py -o maior < maior.flx"
 .\maior.exe
 
-python ..\fluxo\fluxo.py -o fibonacci < fibonacci.flx
+cmd /c "python ..\fluxo\fluxo.py -o fibonacci < fibonacci.flx"
 .\fibonacci.exe
 ```
 
-Ao compilar, o compilador mostra o código LLVM IR na tela e termina com a linha `Executavel gerado: media.exe`, que indica sucesso.
+O comando de compilação é o que está entre aspas (`python ..\fluxo\fluxo.py -o media < media.flx`). O `cmd /c` na frente faz ele funcionar também no PowerShell, que não aceita o `<`.
 
-No PowerShell, o `<` não funciona. Nele, compile com `cmd /c "python ..\fluxo\fluxo.py -o media < media.flx"`; os comandos `.\media.exe`, `.\maior.exe` e `.\fibonacci.exe` funcionam normalmente.
+Ao compilar, o compilador mostra o código LLVM IR na tela e termina com a linha `Executavel gerado: media.exe`, que indica sucesso. Se aparecer "O sistema não pode encontrar o arquivo especificado", o terminal não está dentro da pasta `aplicacao`: entre nela com `cd aplicacao`.
+
+No Git Bash (terminal `MINGW64`), use barras normais: `python ../fluxo/fluxo.py -o media < media.flx` e `./media.exe`.
 
 O `media.exe` espera 10 números e o `maior.exe` espera 20, digitados um por linha (reais com ponto: `7.5`). O `fibonacci.exe` não lê dados e mostra:
 

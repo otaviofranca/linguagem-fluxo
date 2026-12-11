@@ -21,16 +21,16 @@ O compilador lê um programa Fluxo da **entrada padrão** e:
 ## Começo rápido (Windows)
 
 1. Descompacte o ZIP (botão direito > **Extrair tudo**). Pode ser em qualquer pasta.
-2. Abra o **Prompt de Comando** dentro da pasta `fluxo`: no Explorer, abra a pasta, clique na barra de endereço, digite `cmd` e tecle Enter.
-3. Rode os testes automáticos e um exemplo:
+2. Abra um terminal dentro da pasta `fluxo`: no Explorer, clique com o botão direito num espaço vazio da pasta e escolha **Abrir no Terminal**.
+3. Rode os testes automáticos e um exemplo. Os comandos funcionam no PowerShell e no Prompt de Comando; copie e cole um de cada vez:
 
 ```
 python testar.py
-python fluxo.py -o programa < exemplos\1_iniciante\iniciante_ok.flx
-.\programa.exe < exemplos\1_iniciante\iniciante_ok.entrada
+cmd /c "python fluxo.py -o programa < exemplos\1_iniciante\iniciante_ok.flx"
+cmd /c ".\programa.exe < exemplos\1_iniciante\iniciante_ok.entrada"
 ```
 
-O `testar.py` deve terminar com `33 passaram, 0 falharam, de 33 programas`.
+O `testar.py` deve terminar com `33 passaram, 0 falharam, de 33 programas`. O `cmd /c "..."` é necessário porque o PowerShell não aceita o `<` (veja a seção 2).
 
 ---
 
@@ -252,20 +252,20 @@ Uma LLM aprendeu a linguagem pelo arquivo `aplicacao/Modelfile`, que contém a e
 | [`aplicacao/prompts_e_comandos.txt`](aplicacao/prompts_e_comandos.txt) | os prompts para colar na LLM e os comandos para compilar e executar |
 | [`aplicacao/README.md`](aplicacao/README.md) | detalhes da aplicação |
 
-Para compilar e executar os três programas, abra o Prompt de Comando **dentro da pasta `aplicacao`**:
+Para compilar e executar os três programas, abra um terminal **dentro da pasta `aplicacao`** (botão direito num espaço vazio da pasta > **Abrir no Terminal**). Os comandos funcionam no PowerShell e no Prompt de Comando:
 
 ```
-python ..\fluxo\fluxo.py -o media < media.flx
+cmd /c "python ..\fluxo\fluxo.py -o media < media.flx"
 .\media.exe
 
-python ..\fluxo\fluxo.py -o maior < maior.flx
+cmd /c "python ..\fluxo\fluxo.py -o maior < maior.flx"
 .\maior.exe
 
-python ..\fluxo\fluxo.py -o fibonacci < fibonacci.flx
+cmd /c "python ..\fluxo\fluxo.py -o fibonacci < fibonacci.flx"
 .\fibonacci.exe
 ```
 
-O `media.exe` espera 10 números e o `maior.exe` espera 20, digitados um por linha.
+O comando de compilação é o que está entre aspas; o `cmd /c` na frente faz ele funcionar também no PowerShell. O `media.exe` espera 10 números e o `maior.exe` espera 20, digitados um por linha. No Git Bash, use `python ../fluxo/fluxo.py -o media < media.flx` e `./media.exe`.
 
 ---
 
