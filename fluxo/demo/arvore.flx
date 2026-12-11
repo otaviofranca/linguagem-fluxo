@@ -1,0 +1,4 @@
+~~ programa minimo para ver a arvore sintatica de uma expressao:
+~~   python fluxo.py --arvore < demo\arvore.flx
+crie x : inteiro vale 5
+x * 2 + 1 => tela

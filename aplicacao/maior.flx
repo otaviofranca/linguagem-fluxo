@@ -1,0 +1,14 @@
+~~ Le 20 numeros e mostra o maior deles
+crie numero, maior : real
+
+"Digite 20 numeros:" => tela
+teclado => maior            ~~ o primeiro numero comeca como o maior
+ciclo 19 vezes faca
+    teclado => numero
+    quando
+      | numero >? maior faca
+            numero => maior
+    fim
+fim
+
+"Maior: ", maior => tela

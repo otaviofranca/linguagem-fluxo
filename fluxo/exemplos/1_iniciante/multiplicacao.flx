@@ -1,0 +1,20 @@
+~~ Le dois inteiros x e y e calcula x * y de forma iterativa, somando x repetidas vezes
+crie x, y, repeticoes : inteiro
+crie produto : inteiro vale 0
+
+"Digite dois numeros inteiros (x e y):" => tela
+teclado => x, y
+
+~~ soma x ao produto |y| vezes
+abs<y> => repeticoes
+ciclo repeticoes vezes faca
+    produto + x => produto
+fim
+
+~~ se y for negativo: x * y = -(x * |y|)
+quando
+  | y <? 0 faca
+        -produto => produto
+fim
+
+x, " x ", y, " = ", produto => tela

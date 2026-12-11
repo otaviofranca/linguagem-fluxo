@@ -1,0 +1,11 @@
+~~ Le 10 numeros e mostra a media deles
+crie numero, soma, media : real
+
+"Digite 10 numeros:" => tela
+ciclo 10 vezes faca
+    teclado => numero
+    soma + numero => soma
+fim
+
+soma / 10 => media
+"Media: ", media => tela

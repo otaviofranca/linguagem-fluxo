@@ -17,6 +17,7 @@ teclado => nome
 | [`fluxo/`](fluxo/) | o compilador (Python + ANTLR), exemplos, testes e o [manual de uso](fluxo/README.md) |
 | [`fluxo/docs/`](fluxo/docs/) | regras léxicas, sintáticas, semânticas e de tradução para LLVM IR |
 | [`especificacao/`](especificacao/) | a especificação da linguagem (PDF e fonte em Markdown) |
+| [`aplicacao/`](aplicacao/) | a aplicação com uma LLM: o arquivo que ensina a linguagem, os três programas gerados pela LLM e o PDF da etapa 3 ([como executar](aplicacao/README.md)) |
 
 ## Começo rápido
 

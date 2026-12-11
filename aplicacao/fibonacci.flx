@@ -1,0 +1,11 @@
+~~ Mostra os 15 primeiros termos da serie de Fibonacci
+crie a, b : inteiro
+crie serie : texto
+
+0, 1 => a, b                ~~ os dois primeiros termos
+ciclo 15 vezes faca
+    serie, a, " " => serie  ~~ junta o termo atual ao texto (regra R3)
+    b, a + b => a, b        ~~ avanca: a recebe b, b recebe a soma dos dois
+fim
+
+"Fibonacci: ", serie => tela

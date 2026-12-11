@@ -8,7 +8,7 @@ O compilador lê um programa Fluxo da **entrada padrão** e:
 * se houver erro **léxico, sintático ou semântico**, mostra na saída padrão o erro e a linha onde ocorreu (código de saída 1);
 * se não houver erro, **imprime o código intermediário LLVM IR** na saída padrão, grava `programa.ll` e gera o **executável** `programa.exe` com o `clang`.
 
-A especificação da linguagem está em `especificacao_fluxo.pdf`. As regras léxicas, sintáticas, semânticas e de tradução estão em `docs/regras_e_traducao.pdf`.
+A especificação da linguagem está em `especificacao_fluxo.pdf` (no repositório, na pasta `especificacao/`, ao lado de `fluxo/`). As regras léxicas, sintáticas, semânticas e de tradução estão em `docs/regras_e_traducao.pdf`.
 
 ---
 
@@ -62,7 +62,7 @@ Opções:
 
 * `-o nome`: nome do executável gerado (padrão: `programa`, que gera `programa.ll` e `programa.exe`).
 * `--so-ir`: só verifica o programa e imprime o LLVM IR, sem gerar executável.
-* `--tokens`, `--arvore`, `--simbolos`: mostram o resultado de cada análise do compilador: a lista de tokens (léxica), a árvore sintática anotada com os tipos (sintática) e a tabela de símbolos (semântica). `--fases` mostra as três em ordem. Exemplo: `python fluxo.py --fases < demo\fases.flx`.
+* `--tokens`, `--arvore`, `--simbolos`: mostram o resultado de cada análise do compilador: a lista de tokens (léxica), a árvore sintática anotada com os tipos (sintática) e a tabela de símbolos (semântica). `--fases` mostra as três em ordem. Exemplos: `python fluxo.py --fases < demo\fases.flx` e, para uma árvore pequena de uma expressão, `python fluxo.py --arvore < demo\arvore.flx`.
 
 No Windows, o executável é gerado com pilha de 64 MB (o padrão é 1 MB), para aguentar recursão profunda e vetores grandes dentro de tarefas.
 
@@ -86,7 +86,7 @@ Os exemplos ficam em `exemplos/`, um diretório por nível. Cada nível tem um p
 | Pasta | Conteúdo |
 |---|---|
 | `0_especificacao/` | os exemplos dos itens I a V da especificação, o programa completo e um teste de todas as regras |
-| `1_iniciante/` | declaração, operações, entrada e saída com todos os operadores e tipos |
+| `1_iniciante/` | declaração, operações, entrada e saída com todos os operadores e tipos; e um programa extra, `multiplicacao.flx`, que multiplica dois inteiros por somas repetidas |
 | `2_intermediario/` | atribuição (fluxos) e controle de fluxo: seleção e todas as repetições |
 | `3_avancado/` | tarefas com tipos básicos e derivados, escopo local/global, `usa`, constantes e recursão |
 
@@ -180,7 +180,7 @@ Erro de execucao na linha 6: divisao por zero em quociente<a, b>
 python testar.py
 ```
 
-Compila todos os programas de `exemplos/` e `testes/`, roda os executáveis com os arquivos `.entrada` e compara com os `.esperado`. Os programas com `_erro` no nome devem falhar na compilação com exatamente as mensagens esperadas; os com `_falha_execucao` devem compilar e terminar com erro de execução. Ao final é mostrado o total (atualmente 32 de 32 passam: 19 exemplos e 13 testes de regressão).
+Compila todos os programas de `exemplos/` e `testes/`, roda os executáveis com os arquivos `.entrada` e compara com os `.esperado`. Os programas com `_erro` no nome devem falhar na compilação com exatamente as mensagens esperadas; os com `_falha_execucao` devem compilar e terminar com erro de execução. Ao final é mostrado o total (atualmente 33 de 33 passam: 20 exemplos e 13 testes de regressão).
 
 ---
 
@@ -199,6 +199,7 @@ fluxo/
 ├── testar.py         testes automáticos dos exemplos e dos testes de regressão
 ├── exemplos/         programas de exemplo (acerto e erro) por nível
 ├── testes/           testes de regressão de casos de borda
+├── demo/             programas curtos para mostrar as análises (--fases, --arvore)
 └── docs/             regras léxicas, sintáticas, semânticas e de tradução
 ```
 
