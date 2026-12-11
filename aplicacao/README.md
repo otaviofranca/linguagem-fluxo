@@ -7,7 +7,6 @@ O relatório completo, com o modelo, os prompts, os códigos e as saídas, está
 | Arquivo | O que é |
 |---|---|
 | `Modelfile` | o arquivo anexado à conversa com a LLM: regras, especificação completa e exemplos. As dez primeiras linhas são configurações do Ollama, para onde ele foi preparado primeiro |
-| `ensinar_fluxo.md` | o mesmo texto do `Modelfile`, sem as linhas do Ollama, para usar com qualquer LLM |
 | `media.flx` | média de 10 números |
 | `maior.flx` | maior dentre 20 números |
 | `fibonacci.flx` | 15 primeiros termos da série de Fibonacci |
